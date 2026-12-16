@@ -59,11 +59,11 @@ export const UsageGuideModal: React.FC<UsageGuideModalProps> = ({
             <div>
               <h2
                 id="titulo-guia-uso"
-                className="text-base font-semibold text-slate-900 dark:text-slate-50"
+                className="text-lg font-semibold text-slate-900 dark:text-slate-50"
               >
                 Guía Rápida de Uso en Recepción
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-sm text-slate-500 dark:text-slate-400">
                 Capacitación en 30 segundos · Operación 100 % local
               </p>
             </div>
@@ -85,14 +85,14 @@ export const UsageGuideModal: React.FC<UsageGuideModalProps> = ({
               key={step.number}
               className="flex gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-950/60"
             >
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-900 text-xs font-semibold text-white dark:bg-slate-100 dark:text-slate-950">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#1E3A8A] text-sm font-semibold text-[#F8FAFC]">
                 {step.number}
               </span>
-              <div className="space-y-0.5">
-                <h3 className="text-sm font-medium text-slate-900 dark:text-slate-100">
+              <div className="space-y-1">
+                <h3 className="text-base font-medium text-slate-900 dark:text-slate-100">
                   {step.title}
                 </h3>
-                <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                   {step.description}
                 </p>
               </div>
@@ -101,22 +101,22 @@ export const UsageGuideModal: React.FC<UsageGuideModalProps> = ({
         </ol>
 
         <div className="mt-4 space-y-2.5 border-t border-slate-200 pt-4 dark:border-slate-800">
-          <div className="rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-950/40">
-            <h4 className="text-xs font-semibold uppercase tracking-wide text-slate-800 dark:text-slate-200">
+          <div className="rounded-xl border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-slate-950/40">
+            <h4 className="text-sm font-semibold uppercase tracking-wide text-slate-800 dark:text-slate-200">
               Consejos rápidos para el croma
             </h4>
-            <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+            <p className="mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
               Asegura buena iluminación frontal y pareja sobre la mascota, evita
               arrugas o sombras duras en la tela del croma y mantén un buen
               contraste entre el fondo y el color del pelaje.
             </p>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-950/40">
-            <h4 className="text-xs font-semibold uppercase tracking-wide text-slate-800 dark:text-slate-200">
+          <div className="rounded-xl border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-slate-950/40">
+            <h4 className="text-sm font-semibold uppercase tracking-wide text-slate-800 dark:text-slate-200">
               Almacenamiento e instalación
             </h4>
-            <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+            <p className="mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
               Instala Naye Photo en la pantalla de inicio del teléfono (Chrome en
               Android o Safari en iOS) para abrirla como aplicación nativa. Todas
               las fotos se guardan solo en el teléfono: realiza respaldos
@@ -129,7 +129,7 @@ export const UsageGuideModal: React.FC<UsageGuideModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-xl bg-slate-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-slate-200"
+            className="rounded-xl bg-[#1E3A8A] px-5 py-2.5 text-base font-medium text-[#F8FAFC] transition hover:bg-[#172E6E]"
           >
             Entendido
           </button>

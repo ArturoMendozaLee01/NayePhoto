@@ -3,6 +3,8 @@ import {
   AspectRatio,
   Campaign,
   ResolutionQuality,
+  WatermarkCorner,
+  WatermarkSettings,
 } from '../types/campaign';
 import {
   blobToBase64,
@@ -13,6 +15,7 @@ import {
   incrementDailyUsage,
   loadDailyUsage,
 } from '../utils/storage';
+import { getPreloadedWatermarkBlob } from '../utils/watermarkRenderer';
 
 export interface GenerationRequest {
   petBlob: Blob;
@@ -38,9 +41,19 @@ export interface AssistedPackageResult {
   copiedToClipboard: boolean;
   petFile: File;
   backgroundFile: File;
+  watermarkFile: File | null;
+  watermarkIncluded: boolean;
+  watermarkStatusMessage: string;
   petCompressedBytes: number;
   backgroundCompressedBytes: number;
 }
+
+const CORNER_LABELS: Record<WatermarkCorner, string> = {
+  'bottom-right': 'esquina inferior derecha',
+  'bottom-left': 'esquina inferior izquierda',
+  'top-right': 'esquina superior derecha',
+  'top-left': 'esquina superior izquierda',
+};
 
 /**
  * Construye una instrucción ultracorta y directa para consumir el mínimo
@@ -51,16 +64,29 @@ export function buildCompactAiPrompt(params: {
   applyCampaignInstructions: boolean;
   optionalAccessoryNote: string;
   aspectRatio: AspectRatio;
+  includeWatermarkCorner?: WatermarkCorner;
 }): string {
   const note = params.optionalAccessoryNote.trim();
+  const watermarkHeader = params.includeWatermarkCorner
+    ? 'Foto 3: logotipo de marca de agua.'
+    : '';
+  const watermarkDirective = params.includeWatermarkCorner
+    ? `Coloca el logotipo de la Foto 3 intacto (sin deformar letras ni forma) en la ${
+        CORNER_LABELS[params.includeWatermarkCorner]
+      } con tamaño discreto y opacidad ligera.`
+    : '';
 
   if (!params.applyCampaignInstructions) {
     return [
       `Foto 1: mascota frente a croma. Foto 2: fondo destino.`,
+      watermarkHeader,
       `Recorta la mascota de la Foto 1 e intégrala con luz y sombras naturales en la Foto 2.`,
       `Conserva rostro, ojos, pelaje y proporciones exactas. Sin accesorios extra.`,
+      watermarkDirective,
       `Formato final ${params.aspectRatio}, resultado fotográfico realista.`,
-    ].join(' ');
+    ]
+      .filter(Boolean)
+      .join(' ');
   }
 
   const baseInstruction = params.campaign.prompt.trim();
@@ -68,8 +94,10 @@ export function buildCompactAiPrompt(params: {
 
   return [
     `Foto 1: mascota en croma. Foto 2: fondo.`,
+    watermarkHeader,
     `${baseInstruction}`,
     accessoryLine,
+    watermarkDirective,
     `Mantén identidad real de la mascota, luz coherente y encuadre ${params.aspectRatio}.`,
   ]
     .filter(Boolean)
@@ -234,7 +262,6 @@ export async function generatePhotoWithApiKey(
   }
 
   const generatedBlob = base64ToBlob(rawB64, rawMime);
-  // Normalizar encuadre final exacto a la relación de aspecto seleccionada
   const normalizedBlob = await cropBlobToAspectRatio(
     generatedBlob,
     req.aspectRatio,
@@ -251,7 +278,7 @@ export async function generatePhotoWithApiKey(
   };
 }
 
-async function copyTextSafe(text: string): Promise<boolean> {
+export async function copyTextSafe(text: string): Promise<boolean> {
   try {
     if (navigator.clipboard?.writeText) {
       await navigator.clipboard.writeText(text);
@@ -290,7 +317,7 @@ export function triggerFileDownload(blob: Blob, filename: string): void {
 
 /**
  * Modo 2: Flujo asistido sin costo de API para usar con la cuenta personal de Gemini
- * (Free o Pro) en el navegador o app del teléfono.
+ * (Free o Pro) en un solo paso, incluyendo opcionalmente la marca de agua precargada.
  */
 export async function prepareAssistedGeminiPackage(params: {
   petBlob: Blob;
@@ -300,6 +327,9 @@ export async function prepareAssistedGeminiPackage(params: {
   optionalAccessoryNote: string;
   aspectRatio: AspectRatio;
   quality: ResolutionQuality;
+  includeWatermark: boolean;
+  watermark: WatermarkSettings;
+  hadPreloadedWatermark: boolean;
 }): Promise<AssistedPackageResult> {
   const maxEdge = params.quality === 'high' ? 1280 : 1024;
   const [compressedPet, compressedBg] = await Promise.all([
@@ -315,11 +345,38 @@ export async function prepareAssistedGeminiPackage(params: {
     }),
   ]);
 
+  let watermarkFile: File | null = null;
+  let watermarkIncluded = false;
+  let watermarkStatusMessage =
+    'No se está incluyendo una marca de agua en este envío.';
+
+  if (params.includeWatermark) {
+    const logoBlob = await getPreloadedWatermarkBlob(params.watermark);
+    if (logoBlob) {
+      watermarkFile = new File([logoBlob], '3-marca-de-agua.png', {
+        type: logoBlob.type || 'image/png',
+      });
+      watermarkIncluded = true;
+      watermarkStatusMessage = `Marca de agua incluida en este envío (${
+        CORNER_LABELS[params.watermark.corner]
+      }). Gemini la integrará en un solo paso.`;
+    } else {
+      watermarkStatusMessage =
+        'No se pudo exportar el archivo del enlace de marca de agua por restricciones CORS. Se preparó el envío sin marca de agua.';
+    }
+  } else if (!params.hadPreloadedWatermark) {
+    watermarkStatusMessage =
+      'No se está incluyendo una marca de agua (no hay logotipo precargado en el dispositivo).';
+  }
+
   const prompt = buildCompactAiPrompt({
     campaign: params.campaign,
     applyCampaignInstructions: params.applyCampaignInstructions,
     optionalAccessoryNote: params.optionalAccessoryNote,
     aspectRatio: params.aspectRatio,
+    includeWatermarkCorner: watermarkIncluded
+      ? params.watermark.corner
+      : undefined,
   });
 
   const copiedToClipboard = await copyTextSafe(prompt);
@@ -335,6 +392,9 @@ export async function prepareAssistedGeminiPackage(params: {
     copiedToClipboard,
     petFile,
     backgroundFile,
+    watermarkFile,
+    watermarkIncluded,
+    watermarkStatusMessage,
     petCompressedBytes: compressedPet.compressedBytes,
     backgroundCompressedBytes: compressedBg.compressedBytes,
   };

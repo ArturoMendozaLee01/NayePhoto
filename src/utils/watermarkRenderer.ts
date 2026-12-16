@@ -19,6 +19,45 @@ import {
 export const WATERMARK_CACHE_URL_ID = 'watermark-url-cache';
 export const WATERMARK_LOCAL_FILE_ID = 'watermark-local-file';
 
+export function hasPreloadedWatermark(settings: WatermarkSettings): boolean {
+  if (settings.sourceType === 'file') {
+    return Boolean(settings.imageId);
+  }
+  return Boolean(settings.imageUrl.trim() || settings.imageId);
+}
+
+export async function getPreloadedWatermarkBlob(
+  settings: WatermarkSettings
+): Promise<Blob | null> {
+  if (!hasPreloadedWatermark(settings)) return null;
+
+  if (settings.sourceType === 'file' && settings.imageId) {
+    return getImageBlob(settings.imageId);
+  }
+
+  if (settings.sourceType === 'url') {
+    const cached = await getImageBlob(WATERMARK_CACHE_URL_ID);
+    if (cached && settings.imageId === WATERMARK_CACHE_URL_ID) {
+      return cached;
+    }
+    if (settings.imageUrl.trim()) {
+      try {
+        const res = await fetch(settings.imageUrl.trim(), { mode: 'cors' });
+        if (res.ok) {
+          const raw = await res.blob();
+          const compressed = await compressWatermarkLogo(raw);
+          await saveImageBlob(WATERMARK_CACHE_URL_ID, compressed);
+          return compressed;
+        }
+      } catch {
+        return null;
+      }
+    }
+  }
+
+  return null;
+}
+
 export interface WatermarkValidationResult {
   ok: boolean;
   cachedLocally: boolean;

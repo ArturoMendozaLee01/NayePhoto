@@ -230,11 +230,11 @@ export const CampaignModal: React.FC<CampaignModalProps> = ({
           <div>
             <h2
               id="titulo-nueva-campana"
-              className="text-base font-semibold text-slate-900 dark:text-slate-50"
+              className="text-lg font-semibold text-slate-900 dark:text-slate-50"
             >
               Crear nueva campaña
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-sm text-slate-500 dark:text-slate-400">
               Paso {step} de 4 · Asistente guiado local
             </p>
           </div>
@@ -254,7 +254,7 @@ export const CampaignModal: React.FC<CampaignModalProps> = ({
               key={index}
               className={`h-1.5 rounded-full transition ${
                 index <= step
-                  ? 'bg-slate-900 dark:bg-slate-100'
+                  ? 'bg-[#1E3A8A]'
                   : 'bg-slate-200 dark:bg-slate-800'
               }`}
             />
@@ -267,11 +267,11 @@ export const CampaignModal: React.FC<CampaignModalProps> = ({
               <div>
                 <label
                   htmlFor="nombre-nueva-campana"
-                  className="block text-sm font-medium text-slate-900 dark:text-slate-100"
+                  className="block text-base font-medium text-slate-900 dark:text-slate-100"
                 >
                   Paso 1: Nombre de la campaña
                 </label>
-                <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">
                   Identifica la temporada o evento especial para el equipo de
                   recepción.
                 </p>
@@ -282,21 +282,21 @@ export const CampaignModal: React.FC<CampaignModalProps> = ({
                   onChange={(e) => handleNameChange(e.target.value)}
                   placeholder="Ej. Primavera, Día del Animal, Cumpleaños..."
                   autoFocus
-                  className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-slate-200"
+                  className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-base text-slate-900 placeholder:text-slate-400 focus:border-[#1E3A8A] focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-blue-400"
                 />
               </div>
 
               <div>
-                <span className="block text-xs font-medium text-slate-500 dark:text-slate-400">
+                <span className="block text-sm font-medium text-slate-500 dark:text-slate-400">
                   Sugerencias rápidas:
                 </span>
-                <div className="mt-1.5 flex flex-wrap gap-1.5">
+                <div className="mt-2 flex flex-wrap gap-2">
                   {NAME_SUGGESTIONS.map((item) => (
                     <button
                       key={item}
                       type="button"
                       onClick={() => handleSelectSuggestion(item)}
-                      className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 transition hover:border-slate-400 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300"
+                      className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:border-slate-400 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300"
                     >
                       {item}
                     </button>
@@ -310,11 +310,11 @@ export const CampaignModal: React.FC<CampaignModalProps> = ({
             <div className="space-y-2.5">
               <label
                 htmlFor="prompt-nueva-campana"
-                className="block text-sm font-medium text-slate-900 dark:text-slate-100"
+                className="block text-base font-medium text-slate-900 dark:text-slate-100"
               >
                 Paso 2: Instrucciones / prompt de estilo y accesorios
               </label>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-sm text-slate-500 dark:text-slate-400">
                 Define la iluminación, atmósfera y accesorios opcionales para{' '}
                 <strong className="text-slate-800 dark:text-slate-200">
                   {name}
@@ -329,7 +329,7 @@ export const CampaignModal: React.FC<CampaignModalProps> = ({
                   setPrompt(e.target.value);
                   setPromptTouched(true);
                 }}
-                className="w-full rounded-xl border border-slate-300 bg-white p-3 text-sm leading-relaxed text-slate-900 focus:border-slate-900 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-slate-200"
+                className="w-full rounded-xl border border-slate-300 bg-white p-3.5 text-base leading-relaxed text-slate-900 focus:border-[#1E3A8A] focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-blue-400"
               />
             </div>
           )}
@@ -337,10 +337,10 @@ export const CampaignModal: React.FC<CampaignModalProps> = ({
           {step === 3 && (
             <div className="space-y-3">
               <div>
-                <h3 className="text-sm font-medium text-slate-900 dark:text-slate-100">
+                <h3 className="text-base font-medium text-slate-900 dark:text-slate-100">
                   Paso 3: Subir de 3 a 5 fotografías de fondo
                 </h3>
-                <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">
                   Se comprimen automáticamente en el teléfono y se guardan solo
                   en almacenamiento local ({backdrops.length}/5 cargados, mínimo
                   3).
@@ -350,12 +350,12 @@ export const CampaignModal: React.FC<CampaignModalProps> = ({
               {backdrops.length < 5 && (
                 <label className="flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-5 text-center transition hover:border-slate-500 dark:border-slate-700 dark:bg-slate-950/60">
                   <UploadIcon className="h-5 w-5 text-slate-500 dark:text-slate-400" />
-                  <span className="text-xs font-medium text-slate-800 dark:text-slate-200">
+                  <span className="text-sm font-medium text-slate-800 dark:text-slate-200">
                     {compressing
                       ? 'Comprimiendo fotografías...'
                       : 'Seleccionar fotografías de fondo desde el dispositivo'}
                   </span>
-                  <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                  <span className="text-xs text-slate-500 dark:text-slate-400">
                     Puedes elegir varias imágenes a la vez (máximo 5)
                   </span>
                   <input
@@ -364,7 +364,7 @@ export const CampaignModal: React.FC<CampaignModalProps> = ({
                     multiple
                     disabled={compressing}
                     onChange={handleUploadBackdrops}
-                    className="hidden"
+                    className="sr-only"
                   />
                 </label>
               )}
@@ -389,7 +389,7 @@ export const CampaignModal: React.FC<CampaignModalProps> = ({
                       >
                         <TrashIcon className="h-3.5 w-3.5" />
                       </button>
-                      <div className="bg-white/95 px-1.5 py-1 text-[10px] text-slate-600 dark:bg-slate-900/95 dark:text-slate-300">
+                      <div className="bg-white/95 px-2 py-1 text-xs text-slate-600 dark:bg-slate-900/95 dark:text-slate-300">
                         {formatBytes(item.compressedBytes)}
                       </div>
                     </div>
@@ -402,10 +402,10 @@ export const CampaignModal: React.FC<CampaignModalProps> = ({
           {step === 4 && (
             <div className="space-y-3">
               <div>
-                <h3 className="text-sm font-medium text-slate-900 dark:text-slate-100">
+                <h3 className="text-base font-medium text-slate-900 dark:text-slate-100">
                   Paso 4: Confirmar y activar campaña
                 </h3>
-                <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">
                   La campaña se guardará en el dispositivo y quedará activa de
                   inmediato.
                 </p>
@@ -413,23 +413,23 @@ export const CampaignModal: React.FC<CampaignModalProps> = ({
 
               <div className="space-y-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-950/60">
                 <div>
-                  <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                  <span className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
                     Nombre
                   </span>
-                  <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                  <p className="text-base font-semibold text-slate-900 dark:text-slate-100">
                     {name}
                   </p>
                 </div>
                 <div>
-                  <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                  <span className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
                     Instrucciones / Prompt
                   </span>
-                  <p className="mt-0.5 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
+                  <p className="mt-0.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
                     {prompt}
                   </p>
                 </div>
                 <div>
-                  <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                  <span className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
                     Fondos listos ({backdrops.length})
                   </span>
                   <div className="mt-1.5 flex gap-1.5">
@@ -448,7 +448,7 @@ export const CampaignModal: React.FC<CampaignModalProps> = ({
           )}
 
           {error && (
-            <p className="rounded-xl bg-red-50 px-3 py-2 text-xs text-red-700 dark:bg-red-950/60 dark:text-red-300">
+            <p className="rounded-xl bg-red-50 px-3.5 py-2.5 text-sm text-red-700 dark:bg-red-950/60 dark:text-red-300">
               {error}
             </p>
           )}
@@ -462,16 +462,16 @@ export const CampaignModal: React.FC<CampaignModalProps> = ({
                 setError(null);
                 setStep((prev) => (prev - 1) as 1 | 2 | 3 | 4);
               }}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-800"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-800"
             >
-              <ArrowLeftIcon className="h-3.5 w-3.5" />
+              <ArrowLeftIcon className="h-4 w-4" />
               Anterior
             </button>
           ) : (
             <button
               type="button"
               onClick={onClose}
-              className="rounded-xl border border-slate-200 px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-800"
+              className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-800"
             >
               Cancelar
             </button>
@@ -482,19 +482,19 @@ export const CampaignModal: React.FC<CampaignModalProps> = ({
               type="button"
               onClick={handleNext}
               disabled={compressing}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2 text-xs font-medium text-white transition hover:bg-slate-800 disabled:opacity-40 dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-slate-200"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#1E3A8A] px-4 py-2 text-sm font-medium text-[#F8FAFC] transition hover:bg-[#172E6E] disabled:opacity-40"
             >
               Siguiente
-              <ArrowRightIcon className="h-3.5 w-3.5" />
+              <ArrowRightIcon className="h-4 w-4" />
             </button>
           ) : (
             <button
               type="button"
               onClick={handleSaveAndActivate}
               disabled={saving}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2 text-xs font-medium text-white transition hover:bg-slate-800 disabled:opacity-50 dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-slate-200"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#1E3A8A] px-4 py-2 text-sm font-medium text-[#F8FAFC] transition hover:bg-[#172E6E] disabled:opacity-50"
             >
-              <CheckIcon className="h-3.5 w-3.5" />
+              <CheckIcon className="h-4 w-4" />
               {saving ? 'Guardando...' : 'Guardar y activar'}
             </button>
           )}
