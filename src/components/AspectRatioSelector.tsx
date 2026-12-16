@@ -39,10 +39,10 @@ export const AspectRatioSelector: React.FC<AspectRatioSelectorProps> = ({
     <div className="space-y-4">
       <div className="space-y-2">
         <div className="flex items-baseline justify-between">
-          <span className="text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-400">
+          <span className="text-sm font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-400">
             Relación de aspecto
           </span>
-          <span className="text-xs font-medium text-slate-700 dark:text-slate-300">
+          <span className="text-sm font-medium text-slate-700 dark:text-slate-300">
             Seleccionada: {aspectRatio}
           </span>
         </div>
@@ -59,7 +59,7 @@ export const AspectRatioSelector: React.FC<AspectRatioSelectorProps> = ({
                 aria-pressed={active}
                 className={`flex items-center gap-2.5 rounded-xl border p-2.5 text-left transition ${
                   active
-                    ? 'border-slate-900 bg-slate-900 text-white dark:border-slate-100 dark:bg-slate-100 dark:text-slate-950'
+                    ? 'border-[#1E3A8A] bg-[#1E3A8A] text-[#F8FAFC]'
                     : 'border-slate-200 bg-white text-slate-800 hover:border-slate-400 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-slate-600'
                 }`}
               >
@@ -71,19 +71,19 @@ export const AspectRatioSelector: React.FC<AspectRatioSelectorProps> = ({
                     style={{ width: box.width, height: box.height }}
                     className={`rounded-[3px] border-2 ${
                       active
-                        ? 'border-white dark:border-slate-950'
+                        ? 'border-[#F8FAFC]'
                         : 'border-slate-400 dark:border-slate-500'
                     }`}
                   />
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-xs font-semibold leading-tight">
+                  <span className="block text-sm font-semibold leading-tight">
                     {opt.label}
                   </span>
                   <span
-                    className={`block truncate text-[11px] leading-tight ${
+                    className={`mt-0.5 block truncate text-xs leading-tight ${
                       active
-                        ? 'text-slate-200 dark:text-slate-700'
+                        ? 'text-blue-100'
                         : 'text-slate-500 dark:text-slate-400'
                     }`}
                   >
@@ -97,7 +97,7 @@ export const AspectRatioSelector: React.FC<AspectRatioSelectorProps> = ({
       </div>
 
       <div className="space-y-2">
-        <span className="block text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-400">
+        <span className="block text-sm font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-400">
           Resolución y ahorro de tokens
         </span>
         <div className="grid grid-cols-2 gap-2">
@@ -105,19 +105,19 @@ export const AspectRatioSelector: React.FC<AspectRatioSelectorProps> = ({
             type="button"
             onClick={() => onChangeQuality('standard')}
             aria-pressed={quality === 'standard'}
-            className={`rounded-xl border p-3 text-left transition ${
+            className={`rounded-xl border p-3.5 text-left transition ${
               quality === 'standard'
-                ? 'border-slate-900 bg-slate-900 text-white dark:border-slate-100 dark:bg-slate-100 dark:text-slate-950'
+                ? 'border-[#1E3A8A] bg-[#1E3A8A] text-[#F8FAFC]'
                 : 'border-slate-200 bg-white text-slate-800 hover:border-slate-400 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200'
             }`}
           >
-            <span className="block text-xs font-semibold">
+            <span className="block text-sm font-semibold">
               Estándar ligera
             </span>
             <span
-              className={`mt-0.5 block text-[11px] ${
+              className={`mt-1 block text-xs leading-snug ${
                 quality === 'standard'
-                  ? 'text-slate-200 dark:text-slate-700'
+                  ? 'text-blue-100'
                   : 'text-slate-500 dark:text-slate-400'
               }`}
             >
@@ -129,17 +129,17 @@ export const AspectRatioSelector: React.FC<AspectRatioSelectorProps> = ({
             type="button"
             onClick={() => onChangeQuality('high')}
             aria-pressed={quality === 'high'}
-            className={`rounded-xl border p-3 text-left transition ${
+            className={`rounded-xl border p-3.5 text-left transition ${
               quality === 'high'
-                ? 'border-slate-900 bg-slate-900 text-white dark:border-slate-100 dark:bg-slate-100 dark:text-slate-950'
+                ? 'border-[#1E3A8A] bg-[#1E3A8A] text-[#F8FAFC]'
                 : 'border-slate-200 bg-white text-slate-800 hover:border-slate-400 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200'
             }`}
           >
-            <span className="block text-xs font-semibold">Alta</span>
+            <span className="block text-sm font-semibold">Alta</span>
             <span
-              className={`mt-0.5 block text-[11px] ${
+              className={`mt-1 block text-xs leading-snug ${
                 quality === 'high'
-                  ? 'text-slate-200 dark:text-slate-700'
+                  ? 'text-blue-100'
                   : 'text-slate-500 dark:text-slate-400'
               }`}
             >

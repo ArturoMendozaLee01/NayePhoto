@@ -50,10 +50,10 @@ export const HeaderControls: React.FC<HeaderControlsProps> = ({
           className="flex items-center gap-2 text-left focus:outline-none"
           aria-label="Ir al inicio de Naye Photo"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-950">
-            <CameraIcon className="h-4 w-4" />
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#1E3A8A] text-[#F8FAFC]">
+            <CameraIcon className="h-5 w-5" />
           </span>
-          <span className="text-base font-semibold tracking-tight text-slate-900 dark:text-slate-50">
+          <span className="text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-50">
             Naye Photo
           </span>
         </button>
@@ -63,9 +63,9 @@ export const HeaderControls: React.FC<HeaderControlsProps> = ({
             type="button"
             onClick={onOpenAiPlan}
             title="Conectar Cuenta / Plan IA"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
           >
-            <KeyIcon className="h-3.5 w-3.5 shrink-0" />
+            <KeyIcon className="h-4 w-4 shrink-0" />
             <span className="hidden sm:inline">Conectar Cuenta / Plan IA</span>
             <span className="sm:hidden">Plan IA</span>
             <span
@@ -85,9 +85,9 @@ export const HeaderControls: React.FC<HeaderControlsProps> = ({
             onClick={onOpenWatermark}
             title="Configurar marca de agua"
             aria-label="Configurar marca de agua"
-            className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1.5 text-xs font-medium transition ${
+            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-2 text-sm font-medium transition ${
               watermarkEnabled
-                ? 'border-slate-900 bg-slate-900 text-white dark:border-slate-100 dark:bg-slate-100 dark:text-slate-950'
+                ? 'border-[#1E3A8A] bg-[#1E3A8A] text-[#F8FAFC] hover:bg-[#172E6E]'
                 : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800'
             }`}
           >
@@ -108,7 +108,7 @@ export const HeaderControls: React.FC<HeaderControlsProps> = ({
                 ? 'Cambiar a modo claro'
                 : 'Cambiar a modo oscuro'
             }
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-700 transition hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-700 transition hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
           >
             {theme === 'dark' ? (
               <SunIcon className="h-4 w-4" />
@@ -122,7 +122,7 @@ export const HeaderControls: React.FC<HeaderControlsProps> = ({
             onClick={onOpenGuide}
             title="Guía de Uso"
             aria-label="Abrir Guía de Uso"
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
           >
             <HelpIcon className="h-4 w-4" />
             <span className="hidden sm:inline">Guía de Uso</span>
@@ -150,9 +150,9 @@ export const HeaderControls: React.FC<HeaderControlsProps> = ({
               type="button"
               disabled={disabled}
               onClick={() => onNavigateScreen(tab.id)}
-              className={`border-b-2 py-2 text-center text-xs font-medium transition ${
+              className={`border-b-2 py-2.5 text-center text-sm font-medium transition ${
                 active
-                  ? 'border-slate-900 text-slate-900 dark:border-slate-100 dark:text-slate-50'
+                  ? 'border-[#1E3A8A] text-[#1E3A8A] dark:border-[#60A5FA] dark:text-[#F8FAFC]'
                   : disabled
                     ? 'cursor-not-allowed border-transparent text-slate-400 dark:text-slate-600'
                     : 'border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'

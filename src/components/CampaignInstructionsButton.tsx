@@ -37,9 +37,9 @@ export const CampaignInstructionsButton: React.FC<
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-800 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
+        className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-800 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
       >
-        <EditIcon className="h-3.5 w-3.5" />
+        <EditIcon className="h-4 w-4" />
         Editar Instrucciones / Prompt
       </button>
 
@@ -59,11 +59,11 @@ export const CampaignInstructionsButton: React.FC<
               <div>
                 <h2
                   id="titulo-editar-prompt"
-                  className="text-base font-semibold text-slate-900 dark:text-slate-50"
+                  className="text-lg font-semibold text-slate-900 dark:text-slate-50"
                 >
                   Instrucciones de campaña: {campaign.name}
                 </h2>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-sm text-slate-500 dark:text-slate-400">
                   Redacta en lenguaje natural el estilo, iluminación y
                   accesorios opcionales.
                 </p>
@@ -81,7 +81,7 @@ export const CampaignInstructionsButton: React.FC<
             <div className="mt-4 space-y-2">
               <label
                 htmlFor="textarea-prompt-campana"
-                className="block text-xs font-medium text-slate-700 dark:text-slate-300"
+                className="block text-sm font-medium text-slate-700 dark:text-slate-300"
               >
                 Prompt base editable (se mantiene breve para optimizar tokens)
               </label>
@@ -90,9 +90,9 @@ export const CampaignInstructionsButton: React.FC<
                 rows={5}
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 bg-white p-3 text-sm leading-relaxed text-slate-900 focus:border-slate-900 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-slate-200"
+                className="w-full rounded-xl border border-slate-300 bg-white p-3.5 text-base leading-relaxed text-slate-900 focus:border-[#1E3A8A] focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-blue-400"
               />
-              <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+              <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
                 <span>{draft.trim().length} caracteres</span>
                 {isModified && <span>Personalizado</span>}
               </div>
@@ -102,9 +102,9 @@ export const CampaignInstructionsButton: React.FC<
               <button
                 type="button"
                 onClick={handleReset}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 px-3 py-2 text-xs font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-800"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 px-3.5 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-800"
               >
-                <RotateCcwIcon className="h-3.5 w-3.5" />
+                <RotateCcwIcon className="h-4 w-4" />
                 Restablecer prompt por defecto
               </button>
 
@@ -112,7 +112,7 @@ export const CampaignInstructionsButton: React.FC<
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
-                  className="rounded-xl border border-slate-200 px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-800"
+                  className="rounded-xl border border-slate-200 px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-800"
                 >
                   Cancelar
                 </button>
@@ -120,7 +120,7 @@ export const CampaignInstructionsButton: React.FC<
                   type="button"
                   onClick={handleSave}
                   disabled={!draft.trim()}
-                  className="rounded-xl bg-slate-900 px-4 py-2 text-xs font-medium text-white transition hover:bg-slate-800 disabled:opacity-40 dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-slate-200"
+                  className="rounded-xl bg-[#1E3A8A] px-4 py-2 text-sm font-medium text-[#F8FAFC] transition hover:bg-[#172E6E] disabled:opacity-40"
                 >
                   Guardar cambios
                 </button>

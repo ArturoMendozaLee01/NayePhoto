@@ -270,19 +270,40 @@ export function saveActiveCampaignId(id: string): void {
   localStorage.setItem(KEYS.ACTIVE_CAMPAIGN, id);
 }
 
-export function loadTheme(): ThemeMode {
+export function loadSavedThemePreference(): ThemeMode | null {
   try {
     const saved = localStorage.getItem(KEYS.THEME);
     if (saved === 'light' || saved === 'dark') return saved;
   } catch {
     // ignorar
   }
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  return null;
+}
+
+export function loadTheme(): ThemeMode {
+  const saved = loadSavedThemePreference();
+  if (saved) return saved;
+  if (
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-color-scheme: dark)').matches
+  ) {
+    return 'dark';
+  }
+  return 'light';
+}
+
+export function applyThemeClass(theme: ThemeMode): void {
+  document.documentElement.classList.toggle('dark', theme === 'dark');
 }
 
 export function saveTheme(theme: ThemeMode): void {
-  localStorage.setItem(KEYS.THEME, theme);
-  document.documentElement.classList.toggle('dark', theme === 'dark');
+  try {
+    localStorage.setItem(KEYS.THEME, theme);
+  } catch {
+    // ignorar
+  }
+  applyThemeClass(theme);
 }
 
 export function loadWatermarkSettings(): WatermarkSettings {
